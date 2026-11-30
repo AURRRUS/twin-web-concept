@@ -57,6 +57,14 @@
 - Форма заявки: та же проверка полей; затем в новой вкладке открывается чат менеджера `https://t.me/Talent_Contact?text=…` с готовым текстом заявки (имя, компания, контакт, о проекте), текст также копируется в буфер. Под кнопкой — «Откроется чат с менеджером в Telegram. Сообщение нужно отправить самостоятельно.», после отправки — запасные ссылки на чат и @Talent_Contact. Скрипт `v2/enhancements/contact-telegram-v1.js` вместо `contact-legal-v2.js`. С сайта ничего не отправляется, бэкенда нет. Юридические тексты канал формы не называют и не менялись.
 - Блок с iframe `3dagoi.bytalent.ru` (`section.r4-live-slot#product`) убран из HTML и бандла (`ReferencePage.mobile-v7.js`), стили `twin-embed-v1.css` больше не подключаются. До встраивания на этом месте была заглушка «ДВОЙНИК ИМПЛЕМЕНТИРОВАТЬ СЮДА», возвращать нечего. Пункт «Продукт» в шапке, мобильном меню и подвале ведёт на `#composition` («Единая цифровая основа»). После видеоблока сразу идёт светлая секция состава; левое крыло доходит до границы.
 - Проверено локально (встроенный браузер, 1440×900 и 375×812): iframe нет, ошибки при пустой форме, открытие чата с текстом заявки, ссылки результата, меню «Продукт» → состав, без ошибок консоли и горизонтального скролла; обход ссылок без новых 404.
+- На домене (2026-11-30, после переезда на Hostkey): 200, сертификат Let's Encrypt, http → https; iframe нет, «Продукт» → состав; форма — ошибки на пустой, открытие `t.me/Talent_Contact?text=…` с текстом заявки; ошибок консоли нет.
+
+## Переезд на Hostkey (2026-11-30)
+Компания перенесла сервисы в кластер RKE2 на Hostkey (`111.88.83.26`, Traefik, `letsencrypt-prod`, ArgoCD `argocd.rke2.infra.talent.pin.capital`); DNS `twin.bytalent.ru` указывает туда, старый кластер Timeweb не отвечает. Сайт развёрнут так же, как остальные фронтенды, через GitLab:
+- чарт — `development/infrastructure/talent.frontends.twin.deploy` (`main`, `chart`): git-sync тянет эту release-ветку из GitHub, nginx-unprivileged отдаёт; оба контейнера под PSA restricted (кластер требует его для всех подов);
+- приложение `talent-front-ends-twin` (проект `front-ends`) — в `development/frontend/talent.frontends.deploy`;
+- неймспейс `talent-front-ends-twin` (restricted) — в `development/infrastructure/talent.infrastructure.k8s`, по `docs/namespace-onboarding.md` в два шага.
+Чарт лежит в группе `development/infrastructure`: ArgoCD читает её репозитории общим ключом (`talent-gitops-develop`, включён в проекте). Копия `development/frontend/talent.frontends.twin.deploy` не используется. Ветка `infra/twin-bytalent` в GitHub — только история схемы на Timeweb.
 
 ## Найдено, не исправлено (нужно решение)
 - На реальных устройствах (iPhone Safari, safe-area) и в самих мессенджерах не проверялось.
