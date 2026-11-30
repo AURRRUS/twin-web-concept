@@ -64,7 +64,7 @@
 - чарт — `development/infrastructure/talent.frontends.twin.deploy` (`main`, `chart`): git-sync тянет эту release-ветку из GitHub, nginx-unprivileged отдаёт; оба контейнера под PSA restricted (кластер требует его для всех подов);
 - приложение `talent-front-ends-twin` (проект `front-ends`) — в `development/frontend/talent.frontends.deploy`;
 - неймспейс `talent-front-ends-twin` (restricted) — в `development/infrastructure/talent.infrastructure.k8s`, по `docs/namespace-onboarding.md` в два шага.
-Чарт лежит в группе `development/infrastructure`: ArgoCD читает её репозитории общим ключом (`talent-gitops-develop`, включён в проекте). Копия `development/frontend/talent.frontends.twin.deploy` не используется. Ветка `infra/twin-bytalent` в GitHub — только история схемы на Timeweb.
+Чарт лежит в группе `development/infrastructure`: ArgoCD читает её репозитории общим ключом (`talent-gitops-develop`, включён в проекте). Прежняя копия `development/frontend/talent.frontends.twin.deploy` удалена 30.11.2026 (GitLab окончательно сотрёт её 07.12.2026). Ветка `infra/twin-bytalent` в GitHub — только история схемы на Timeweb.
 
 ## Найдено, не исправлено (нужно решение)
 - На реальных устройствах (iPhone Safari, safe-area) и в самих мессенджерах не проверялось.
