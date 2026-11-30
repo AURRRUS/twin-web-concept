@@ -5,19 +5,21 @@
 
 ## Как устроено
 
-- `twin-bytalent.yaml` — манифест для кластера, где работает ingress `85.193.82.51`.
+- `twin-bytalent.yaml` — манифест для кластера RKE2 на Hostkey (ingress `111.88.83.26`, Traefik).
 - В поде `git-sync` раз в минуту подтягивает ветку `release/twin-bytalent-domain`, `nginx` её
   отдаёт. Старые ссылки с префиксом `/twin-web-concept/` из сборки для GitHub Pages по-прежнему
   открываются (страховка для закешированных файлов).
 - Скрытые пути (`/.git`, `/.twin/…`) и `/docs/` отдают 404: там заметки задач, а не сайт.
-- Ingress с `cert-manager.io/cluster-issuer: letsencrypt` выпускает HTTPS.
+- Ingress (`ingressClassName: traefik`, `cert-manager.io/cluster-issuer: letsencrypt-prod`) выпускает HTTPS;
+  http → https Traefik делает сам.
 
 Production — ветка `release/twin-bytalent-domain`: главная там — Motion Preview без префикса
 GitHub Pages, с canonical, robots.txt и sitemap.xml. Коммит в неё появляется на
 https://twin.bytalent.ru примерно через минуту. Публикации в `twin-preview` на домен больше не
 попадают: это превью на https://aurrrus.github.io/twin-web-concept/.
 
-DNS: `twin.bytalent.ru → 85.193.82.51`, заведено в Beget.
+DNS: `twin.bytalent.ru → 111.88.83.26`, заведено в Beget. До 30.11.2026 сайт жил в кластере Timeweb
+(`85.193.82.51`, ArgoCD `acd.pin.capital`, Ingress nginx); после переезда на Hostkey тот кластер не отвечает.
 
 ## ArgoCD
 
