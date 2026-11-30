@@ -1,7 +1,7 @@
 # Twin на twin.bytalent.ru
 
 > **С 30.11.2026 эта ветка не используется.** Сайт развёрнут в кластере RKE2 на Hostkey через GitLab:
-> чарт — `development/frontend/talent.frontends.twin.deploy` (ветка `main`), приложение
+> чарт — `development/infrastructure/talent.frontends.twin.deploy` (ветка `main`), приложение
 > `talent-front-ends-twin` — в `talent.frontends.deploy` (проект `front-ends`), неймспейс
 > `talent-front-ends-twin` (PSA restricted) — в `talent.infrastructure.k8s`. Новый ArgoCD
 > (argocd.rke2.infra.talent.pin.capital) не успевал скачать этот репозиторий целиком (~770 МБ),
